@@ -1,0 +1,48 @@
+{
+    "name": "kramkit/module-order-export",
+    "description": "Order Export for Magento with versioned profiles, streaming files and verified delivery history",
+    "type": "magento2-module",
+    "license": "MIT",
+    "require": {
+        "kramkit/module-core": "^0.1",
+        "php": "^8.2",
+        "ext-bcmath": "*",
+        "ext-curl": "*",
+        "ext-iconv": "*",
+        "ext-mbstring": "*",
+        "ext-zip": "*",
+        "magento/module-config": "^101.2",
+        "magento/framework": "^103.0.7",
+        "magento/module-backend": "^102.0",
+        "magento/module-catalog": "^104.0",
+        "magento/module-eav": "^102.1",
+        "magento/module-cron": "^100.4",
+        "magento/module-sales": "^103.0",
+        "magento/module-inventory-api": "^1.2",
+        "magento/module-inventory-sales-api": "^1.2",
+        "magento/module-store": "^101.1",
+        "magento/module-ui": "^101.2",
+        "symfony/console": "^6.4 || ^7 || ^8",
+        "phpseclib/phpseclib": "^3.0.60",
+        "twig/twig": "^3.32.1",
+        "ext-dom": "*",
+        "ext-xsl": "*",
+        "magento/module-authorization": "^100.4",
+        "magento/module-webapi": "^100.4",
+        "aws/aws-sdk-php": "^3.330",
+        "symfony/mime": "^6.4 || ^7 || ^8",
+        "ext-ctype": "*",
+        "ext-openssl": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "KramKit\\OrderExport\\": ""
+        },
+        "exclude-from-classmap": [
+            "/Test/"
+        ]
+    }
+}

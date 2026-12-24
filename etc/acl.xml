@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Sales::sales">
+                    <resource id="Magento_Sales::sales_operation">
+                        <resource id="KramKit_OrderExport::studio" title="KramKit Order Export" translate="title" sortOrder="67">
+                            <resource id="KramKit_OrderExport::view" title="View profiles and run history" translate="title" sortOrder="10"/>
+                            <resource id="KramKit_OrderExport::manage" title="Edit profiles and automation" translate="title" sortOrder="20"/>
+                            <resource id="KramKit_OrderExport::run" title="Run exports and resolve deliveries" translate="title" sortOrder="30"/>
+                            <resource id="KramKit_OrderExport::data" title="Preview orders and download files" translate="title" sortOrder="40"/>
+                            <resource id="KramKit_OrderExport::actions" title="Configure and run actions on delivered orders" translate="title" sortOrder="45"/>
+                            <resource id="KramKit_OrderExport::api" title="Queue exports and read status through REST" translate="title" sortOrder="50"/>
+                        </resource>
+                    </resource>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="KramKit_OrderExport::settings" title="Configure KramKit Order Export" translate="title"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

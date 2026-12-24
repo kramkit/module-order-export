@@ -1,0 +1,90 @@
+{
+    "kramkit_export_profile": {
+        "column": {
+            "profile_id": true,
+            "revision": true,
+            "enabled": true,
+            "event_code": true,
+            "schedule": true,
+            "last_slot": true
+        },
+        "index": {
+            "KRAMKIT_EXPORT_PROFILE_EVENT_CODE_ENABLED": true,
+            "KRAMKIT_EXPORT_PROFILE_SCHEDULE_ENABLED": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_export_revision": {
+        "column": {
+            "profile_id": true,
+            "revision": true,
+            "definition": true,
+            "actor": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_55AD8FF36DC02241B69383F9FF4EECF6": true
+        }
+    },
+    "kramkit_export_job": {
+        "column": {
+            "job_id": true,
+            "profile_id": true,
+            "revision": true,
+            "actor": true,
+            "selection": true,
+            "status": true,
+            "row_count": true,
+            "bytes": true,
+            "attempts": true,
+            "filename": true,
+            "sha256": true,
+            "message": true,
+            "created_at": true,
+            "updated_at": true,
+            "expires_at": true
+        },
+        "index": {
+            "KRAMKIT_EXPORT_JOB_PROFILE_ID_STATUS": true,
+            "KRAMKIT_EXPORT_JOB_STATUS_JOB_ID": true,
+            "KRAMKIT_EXPORT_JOB_EXPIRES_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_export_member": {
+        "column": {
+            "job_id": true,
+            "source_id": true,
+            "order_id": true,
+            "fingerprint": true
+        },
+        "index": {
+            "KRAMKIT_EXPORT_MEMBER_ORDER_ID_JOB_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_EXPORT_MEMBER_JOB_ID_KRAMKIT_EXPORT_JOB_JOB_ID": true
+        }
+    },
+    "kramkit_export_mark": {
+        "column": {
+            "profile_id": true,
+            "entity": true,
+            "source_id": true,
+            "job_id": true,
+            "fingerprint": true
+        },
+        "index": {
+            "KRAMKIT_EXPORT_MARK_JOB_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_EXPORT_MARK_PROFILE_ID_KRAMKIT_EXPORT_PROFILE_PROFILE_ID": true
+        }
+    }
+}

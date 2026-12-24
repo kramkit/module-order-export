@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="KramKit_OrderExport::css/studio.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="KramKit\OrderExport\Block\Adminhtml\Studio" name="kramkit.order.export" template="KramKit_OrderExport::studio.phtml" cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>

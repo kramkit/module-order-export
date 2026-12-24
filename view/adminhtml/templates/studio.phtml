@@ -1,0 +1,12 @@
+<?php
+/** @var \KramKit\OrderExport\Block\Adminhtml\Studio $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<div class="kkex" data-mage-init='{"KramKit_OrderExport/js/studio":{}}'
+     data-endpoint="<?= $escaper->escapeUrl($block->getUrl('kkexport/studio/action')) ?>"
+     data-file="<?= $escaper->escapeUrl($block->getUrl('kkexport/studio/download')) ?>"
+     data-history-order="<?= (int)$block->getRequest()->getParam('history_order', 0) ?>"
+     data-recipes-first="<?= (int)$block->startsWithRecipes() ?>"
+     data-scope="<?= $escaper->escapeHtmlAttr((string)$block->getRequest()->getParam('scope', '')) ?>">
+    <p role="status"><?= $escaper->escapeHtml(__('Loading export profiles…')) ?></p>
+</div>

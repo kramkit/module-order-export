@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="KramKit_OrderExport::studio" title="KramKit Order Export" translate="title" module="KramKit_OrderExport" sortOrder="67" parent="Magento_Sales::sales_operation" action="kkexport/studio/index" resource="KramKit_OrderExport::view"/>
+    </menu>
+</config>

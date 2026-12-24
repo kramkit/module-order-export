@@ -1,0 +1,13 @@
+{
+  "acl": "KramKit_OrderExport::settings",
+  "cache_types": [],
+  "fields": {
+    "recipes_first": {
+      "path": "kramkit_order_export/studio/recipes_first",
+      "title": "Open the export recipe chooser first",
+      "scopes": ["default"],
+      "value": true,
+      "reason": "Show starter recipes when admins with profile editing access open Export Studio. Saved profiles remain one click away in the sidebar."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <kramkit_order_export>
+            <studio>
+                <recipes_first>0</recipes_first>
+            </studio>
+        </kramkit_order_export>
+    </default>
+</config>

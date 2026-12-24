@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_order_save_commit_after">
+        <observer name="kramkit_enqueue_order_export" instance="KramKit\OrderExport\Observer\SalesChange"/>
+    </event>
+    <event name="sales_order_invoice_save_commit_after">
+        <observer name="kramkit_enqueue_order_export" instance="KramKit\OrderExport\Observer\SalesChange"/>
+    </event>
+    <event name="sales_order_shipment_save_commit_after">
+        <observer name="kramkit_enqueue_order_export" instance="KramKit\OrderExport\Observer\SalesChange"/>
+    </event>
+    <event name="sales_order_creditmemo_save_commit_after">
+        <observer name="kramkit_enqueue_order_export" instance="KramKit\OrderExport\Observer\SalesChange"/>
+    </event>
+</config>

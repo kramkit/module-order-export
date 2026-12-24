@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/kramkit/order-export/profiles/:profileId/queue" method="POST">
+        <service class="KramKit\OrderExport\Api\ExportInterface" method="enqueue"/>
+        <resources>
+            <resource ref="KramKit_OrderExport::api"/>
+        </resources>
+    </route>
+    <route url="/V1/kramkit/order-export/runs/:jobId" method="GET">
+        <service class="KramKit\OrderExport\Api\ExportInterface" method="status"/>
+        <resources>
+            <resource ref="KramKit_OrderExport::api"/>
+        </resources>
+    </route>
+</routes>

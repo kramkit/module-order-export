@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <listingToolbar name="listing_top">
+        <massaction name="listing_massaction">
+            <action name="kramkit_order_export">
+                <settings>
+                    <url path="kkexport/studio/mass"/>
+                    <type>kramkit_order_export</type>
+                    <label translate="true">Export with KramKit</label>
+                </settings>
+            </action>
+        </massaction>
+    </listingToolbar>
+    <columns name="sales_order_columns">
+        <column name="kramkit_export_history" class="KramKit\OrderExport\Ui\Column\History"
+                component="Magento_Ui/js/grid/columns/link" sortOrder="198">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="link" xsi:type="string">kramkit_history_url</item>
+                    <item name="fieldAction" xsi:type="boolean">false</item>
+                </item>
+            </argument>
+            <settings>
+                <label translate="true">Export history</label>
+                <sortable>false</sortable>
+                <visible>false</visible>
+            </settings>
+        </column>
+    </columns>
+</listing>

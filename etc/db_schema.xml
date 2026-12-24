@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="kramkit_export_profile" resource="default" engine="innodb" comment="Export Profiles">
+        <column xsi:type="int" name="profile_id" unsigned="true" nullable="false" identity="true" comment="Profile Id"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false" comment="Revision"/>
+        <column xsi:type="smallint" name="enabled" unsigned="true" nullable="false" comment="Enabled"/>
+        <column xsi:type="varchar" name="event_code" length="30" nullable="false" comment="Event Code"/>
+        <column xsi:type="varchar" name="schedule" length="20" nullable="false" comment="Schedule"/>
+        <column xsi:type="varchar" name="last_slot" length="40" nullable="true" comment="Last Slot"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="profile_id"/></constraint>
+        <index referenceId="KRAMKIT_EXPORT_PROFILE_EVENT_CODE_ENABLED" indexType="btree"><column name="event_code"/><column name="enabled"/></index>
+        <index referenceId="KRAMKIT_EXPORT_PROFILE_SCHEDULE_ENABLED" indexType="btree"><column name="schedule"/><column name="enabled"/></index>
+    </table>
+    <table name="kramkit_export_revision" resource="default" engine="innodb" comment="Export Profile History">
+        <column xsi:type="int" name="profile_id" unsigned="true" nullable="false" comment="Profile Id"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false" comment="Revision"/>
+        <column xsi:type="mediumtext" name="definition" nullable="false" comment="Definition"/>
+        <column xsi:type="varchar" name="actor" length="80" nullable="false" comment="Actor"/>
+        <column xsi:type="datetime" name="created_at" nullable="false" comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="profile_id"/><column name="revision"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_EXPORT_REVISION_PROFILE_ID_KRAMKIT_EXPORT_PROFILE_PROFILE_ID" table="kramkit_export_revision" column="profile_id" referenceTable="kramkit_export_profile" referenceColumn="profile_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_export_job" resource="default" engine="innodb" comment="Order Export Runs">
+        <column xsi:type="int" name="job_id" unsigned="true" nullable="false" identity="true" comment="Job Id"/>
+        <column xsi:type="int" name="profile_id" unsigned="true" nullable="false" comment="Profile Id"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false" comment="Revision"/>
+        <column xsi:type="varchar" name="actor" length="80" nullable="false" comment="Actor"/>
+        <column xsi:type="text" name="selection" nullable="false" comment="Selection"/>
+        <column xsi:type="varchar" name="status" length="20" nullable="false" comment="Status"/>
+        <column xsi:type="int" name="row_count" unsigned="true" nullable="false" default="0" comment="Row Count"/>
+        <column xsi:type="bigint" name="bytes" unsigned="true" nullable="false" default="0" comment="Bytes"/>
+        <column xsi:type="int" name="attempts" unsigned="true" nullable="false" default="0" comment="Attempts"/>
+        <column xsi:type="varchar" name="filename" length="180" nullable="true" comment="Filename"/>
+        <column xsi:type="varchar" name="sha256" length="64" nullable="true" comment="Sha256"/>
+        <column xsi:type="varchar" name="message" length="255" nullable="true" comment="Message"/>
+        <column xsi:type="datetime" name="created_at" nullable="false" comment="Created At"/>
+        <column xsi:type="datetime" name="updated_at" nullable="false" comment="Updated At"/>
+        <column xsi:type="datetime" name="expires_at" nullable="true" comment="Expires At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="job_id"/></constraint>
+        <index referenceId="KRAMKIT_EXPORT_JOB_PROFILE_ID_STATUS" indexType="btree"><column name="profile_id"/><column name="status"/></index>
+        <index referenceId="KRAMKIT_EXPORT_JOB_STATUS_JOB_ID" indexType="btree"><column name="status"/><column name="job_id"/></index>
+        <index referenceId="KRAMKIT_EXPORT_JOB_EXPIRES_AT" indexType="btree"><column name="expires_at"/></index>
+    </table>
+    <table name="kramkit_export_member" resource="default" engine="innodb" comment="Export Row Receipts">
+        <column xsi:type="int" name="job_id" unsigned="true" nullable="false" comment="Job Id"/>
+        <column xsi:type="int" name="source_id" unsigned="true" nullable="false" comment="Source Id"/>
+        <column xsi:type="varchar" name="fingerprint" length="64" nullable="true" comment="Mapped Row SHA256"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" comment="Order Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="job_id"/><column name="source_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_EXPORT_MEMBER_JOB_ID_KRAMKIT_EXPORT_JOB_JOB_ID" table="kramkit_export_member" column="job_id" referenceTable="kramkit_export_job" referenceColumn="job_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_EXPORT_MEMBER_ORDER_ID_JOB_ID" indexType="btree"><column name="order_id"/><column name="job_id"/></index>
+    </table>
+    <table name="kramkit_export_mark" resource="default" engine="innodb" comment="Successfully Delivered Rows">
+        <column xsi:type="int" name="profile_id" unsigned="true" nullable="false" comment="Profile Id"/>
+        <column xsi:type="varchar" name="entity" length="24" nullable="false" comment="Entity"/>
+        <column xsi:type="int" name="source_id" unsigned="true" nullable="false" comment="Source Id"/>
+        <column xsi:type="varchar" name="fingerprint" length="64" nullable="true" comment="Mapped Row SHA256"/>
+        <column xsi:type="int" name="job_id" unsigned="true" nullable="false" comment="Job Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="profile_id"/><column name="entity"/><column name="source_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_EXPORT_MARK_PROFILE_ID_KRAMKIT_EXPORT_PROFILE_PROFILE_ID" table="kramkit_export_mark" column="profile_id" referenceTable="kramkit_export_profile" referenceColumn="profile_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_EXPORT_MARK_JOB_ID" indexType="btree"><column name="job_id"/></index>
+    </table>
+</schema>

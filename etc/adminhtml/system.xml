@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="kramkit_order_export" translate="label" sortOrder="925" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>KramKit Order Export</label>
+            <tab>sales</tab>
+            <resource>KramKit_OrderExport::settings</resource>
+            <group id="studio" translate="label" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Export Studio</label>
+                <field id="recipes_first" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Open the recipe chooser first</label>
+                    <comment>Offer starter recipes first to admins who can create profiles. Saved profiles stay in the sidebar.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
