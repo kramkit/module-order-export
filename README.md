@@ -1,5 +1,7 @@
 # KramKit Order Export
 
+> [Guided demo](https://kramkit.com/extensions/order-export/#demo) · [Screenshots](https://kramkit.com/extensions/order-export/#extension-screenshots-title) · [Installation](https://kramkit.com/extensions/order-export/#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/?service=install&module=order-export)
+
 Configure outbound sales feeds in **Sales → Operations → KramKit Order Export**. Start with one of up to 20 recipes, choose what one row represents, map fields and inspect the results before delivery. Profiles start disabled with a private local destination. Installation creates no exports and makes no changes to orders.
 
 Order Export 1.3.0 supports nine sales sources, ten standard file formats, two document template engines and seven delivery methods. Export orders with documents and their lines, choose among eight text encodings and deliver to a private archive, HTTPS, SFTP, Amazon S3, email, Google Drive or Dropbox. Build a flat ledger, a JSON order with its items, an XML invoice with its lines, or a fixed-width fulfillment file. Design custom documents with Twig or XSLT, render a sample, compare revisions, repeat selected orders and monitor delivery from the same workspace.
